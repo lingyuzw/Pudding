@@ -1,5 +1,6 @@
 #include "lvgl/lvgl.h"
 #include "lvgl/demos/lv_demos.h"
+#include "ui/generated/gui_guider.h"
 #include <unistd.h>
 #include <pthread.h>
 #include <time.h>
@@ -46,9 +47,13 @@ int main(void)
     /*Linux display device init*/
     lv_linux_disp_init();
 
+    lv_indev_t * indev = lv_evdev_create(LV_INDEV_TYPE_POINTER, "/dev/input/event0");
+    
     /*Create a Demo*/
-    lv_demo_widgets();
-    lv_demo_widgets_start_slideshow();
+    //lv_demo_widgets();
+    //lv_demo_widgets_start_slideshow();
+    
+    setup_ui(&guider_ui);
 
     /*Handle LVGL tasks*/
     while(1) {
