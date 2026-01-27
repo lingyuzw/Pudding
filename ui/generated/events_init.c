@@ -8,6 +8,7 @@
 */
 
 #include "events_init.h"
+#include "../custom/custom.h"
 #include <stdio.h>
 #include "lvgl.h"
 
@@ -20,11 +21,11 @@ static void main_main_btn_standby_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
-    case LV_EVENT_CLICKED:
-    {
-        ui_load_scr_animation(&guider_ui, &guider_ui.screen_standby, guider_ui.screen_standby_del, &guider_ui.main_del, setup_scr_screen_standby, LV_SCR_LOAD_ANIM_FADE_ON, 200, 100, true, true);
-        break;
-    }
+	case LV_EVENT_CLICKED:
+	{
+		ui_load_scr_animation(&guider_ui, &guider_ui.screen_standby, guider_ui.screen_standby_del, &guider_ui.main_del, setup_scr_screen_standby, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 100, false, false);
+		break;
+	}
     default:
         break;
     }
@@ -34,11 +35,11 @@ static void main_main_btn_alarm_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
-    case LV_EVENT_CLICKED:
-    {
-        ui_load_scr_animation(&guider_ui, &guider_ui.screen_alarm, guider_ui.screen_alarm_del, &guider_ui.main_del, setup_scr_screen_alarm, LV_SCR_LOAD_ANIM_FADE_ON, 200, 100, true, true);
-        break;
-    }
+	case LV_EVENT_CLICKED:
+	{
+		ui_load_scr_animation(&guider_ui, &guider_ui.screen_alarm, guider_ui.screen_alarm_del, &guider_ui.main_del, setup_scr_screen_alarm, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 100, false, false);
+		break;
+	}
     default:
         break;
     }
@@ -48,11 +49,11 @@ static void main_main_btn_weather_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
-    case LV_EVENT_CLICKED:
-    {
-        ui_load_scr_animation(&guider_ui, &guider_ui.screen_weather, guider_ui.screen_weather_del, &guider_ui.main_del, setup_scr_screen_weather, LV_SCR_LOAD_ANIM_FADE_ON, 200, 100, true, true);
-        break;
-    }
+	case LV_EVENT_CLICKED:
+	{
+		ui_load_scr_animation(&guider_ui, &guider_ui.screen_weather, guider_ui.screen_weather_del, &guider_ui.main_del, setup_scr_screen_weather, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 100, false, false);
+		break;
+	}
     default:
         break;
     }
@@ -62,11 +63,11 @@ static void main_main_btn_ai_event_handler (lv_event_t *e)
 {
     lv_event_code_t code = lv_event_get_code(e);
     switch (code) {
-    case LV_EVENT_CLICKED:
-    {
-        ui_load_scr_animation(&guider_ui, &guider_ui.screen_ai, guider_ui.screen_ai_del, &guider_ui.main_del, setup_scr_screen_ai, LV_SCR_LOAD_ANIM_FADE_ON, 200, 100, true, true);
-        break;
-    }
+	case LV_EVENT_CLICKED:
+	{
+		ui_load_scr_animation(&guider_ui, &guider_ui.screen_ai, guider_ui.screen_ai_del, &guider_ui.main_del, setup_scr_screen_ai, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 200, 100, false, false);
+		break;
+	}
     default:
         break;
     }
@@ -74,10 +75,11 @@ static void main_main_btn_ai_event_handler (lv_event_t *e)
 
 void events_init_main (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->main_main_btn_standby, main_main_btn_standby_event_handler, LV_EVENT_ALL, ui);
-    lv_obj_add_event_cb(ui->main_main_btn_alarm, main_main_btn_alarm_event_handler, LV_EVENT_ALL, ui);
-    lv_obj_add_event_cb(ui->main_main_btn_weather, main_main_btn_weather_event_handler, LV_EVENT_ALL, ui);
-    lv_obj_add_event_cb(ui->main_main_btn_ai, main_main_btn_ai_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->main_main_btn_standby, main_main_btn_standby_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->main_main_btn_alarm, main_main_btn_alarm_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->main_main_btn_weather, main_main_btn_weather_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->main_main_btn_ai, main_main_btn_ai_event_handler, LV_EVENT_ALL, ui);
+    lvgl_pull_down_menu_init(ui);
 }
 
 static void screen_ai_event_handler (lv_event_t *e)
@@ -91,7 +93,7 @@ static void screen_ai_event_handler (lv_event_t *e)
         case LV_DIR_LEFT:
         {
             lv_indev_wait_release(lv_indev_active());
-            ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_ai_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, true, true);
+			ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_ai_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, false, false);
             break;
         }
         default:
@@ -106,7 +108,7 @@ static void screen_ai_event_handler (lv_event_t *e)
 
 void events_init_screen_ai (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->screen_ai, screen_ai_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->screen_ai, screen_ai_event_handler, LV_EVENT_ALL, ui);
 }
 
 static void screen_weather_event_handler (lv_event_t *e)
@@ -120,7 +122,7 @@ static void screen_weather_event_handler (lv_event_t *e)
         case LV_DIR_LEFT:
         {
             lv_indev_wait_release(lv_indev_active());
-            ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_weather_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, true, true);
+			ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_weather_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, false, false);
             break;
         }
         default:
@@ -135,7 +137,7 @@ static void screen_weather_event_handler (lv_event_t *e)
 
 void events_init_screen_weather (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->screen_weather, screen_weather_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->screen_weather, screen_weather_event_handler, LV_EVENT_ALL, ui);
 }
 
 static void screen_alarm_event_handler (lv_event_t *e)
@@ -149,7 +151,7 @@ static void screen_alarm_event_handler (lv_event_t *e)
         case LV_DIR_LEFT:
         {
             lv_indev_wait_release(lv_indev_active());
-            ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_alarm_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, true, true);
+			ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_alarm_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, false, false);
             break;
         }
         default:
@@ -164,7 +166,7 @@ static void screen_alarm_event_handler (lv_event_t *e)
 
 void events_init_screen_alarm (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->screen_alarm, screen_alarm_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->screen_alarm, screen_alarm_event_handler, LV_EVENT_ALL, ui);
 }
 
 static void screen_standby_event_handler (lv_event_t *e)
@@ -178,7 +180,7 @@ static void screen_standby_event_handler (lv_event_t *e)
         case LV_DIR_LEFT:
         {
             lv_indev_wait_release(lv_indev_active());
-            ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_standby_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, true, true);
+			ui_load_scr_animation(&guider_ui, &guider_ui.main, guider_ui.main_del, &guider_ui.screen_standby_del, setup_scr_main, LV_SCR_LOAD_ANIM_OVER_LEFT, 200, 100, false, false);
             break;
         }
         default:
@@ -193,7 +195,7 @@ static void screen_standby_event_handler (lv_event_t *e)
 
 void events_init_screen_standby (lv_ui *ui)
 {
-    lv_obj_add_event_cb(ui->screen_standby, screen_standby_event_handler, LV_EVENT_ALL, ui);
+	lv_obj_add_event_cb(ui->screen_standby, screen_standby_event_handler, LV_EVENT_ALL, ui);
 }
 
 

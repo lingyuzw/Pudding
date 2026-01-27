@@ -14,8 +14,27 @@ extern "C" {
 #endif
 
 #include "gui_guider.h"
+#include <stdbool.h>
 
 void custom_init(lv_ui *ui);
+
+/**
+ * 初始化下拉菜单功能
+ * @param ui GUI 结构体指针
+ */
+void lvgl_pull_down_menu_init(lv_ui *ui);
+
+/**
+ * 启用或禁用下拉菜单
+ * @param enable true=启用，false=禁用
+ */
+void lvgl_pull_menu_enable(bool enable);
+
+/**
+ * 在切屏前调用：彻底禁用并移除事件回调，防止切屏期间访问已释放对象
+ */
+void lvgl_pull_menu_prepare_for_screen_switch(void);
+
 
 #ifdef __cplusplus
 }

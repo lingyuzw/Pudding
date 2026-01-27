@@ -21,7 +21,7 @@ typedef struct
   
 	lv_obj_t *main;
 	bool main_del;
-	lv_obj_t *main_cont_1;
+	lv_obj_t *main_main_cont;
 	lv_obj_t *main_main_btn_standby;
 	lv_obj_t *main_main_btn_standby_label;
 	lv_obj_t *main_main_btn_alarm;
@@ -31,6 +31,16 @@ typedef struct
 	lv_obj_t *main_main_btn_ai;
 	lv_obj_t *main_main_btn_ai_label;
 	lv_obj_t *main_main_label_version;
+	lv_obj_t *main_main_bar_battery;
+	lv_obj_t *main_main_cont_top;
+	lv_obj_t *main_main_btn_count;
+	lv_obj_t *main_main_btn_count_label;
+	lv_obj_t *main_main_btn_crame;
+	lv_obj_t *main_main_btn_crame_label;
+	lv_obj_t *main_main_slider_ligth;
+	lv_obj_t *main_main_slider_sound;
+	lv_obj_t *main_main_sw_wifi;
+	lv_obj_t *main_main_sw_blu;
 	lv_obj_t *screen_ai;
 	bool screen_ai_del;
 	lv_obj_t *screen_weather;
@@ -63,7 +73,7 @@ void video_play(lv_ui *ui);
 
 void init_keyboard(lv_ui *ui);
 
-lv_ui guider_ui;
+extern lv_ui guider_ui;
 
 
 void setup_scr_main(lv_ui *ui);
@@ -81,6 +91,18 @@ LV_IMAGE_DECLARE(_alarn_RGB565A8_150x150);
 LV_IMAGE_DECLARE(_weather_RGB565A8_150x150);
 
 LV_IMAGE_DECLARE(_ai_RGB565A8_150x150);
+
+LV_IMAGE_DECLARE(_count_RGB565A8_100x97);
+
+LV_IMAGE_DECLARE(_camera_RGB565A8_100x100);
+
+LV_IMAGE_DECLARE(_wifi_on_RGB565A8_100x100);
+
+LV_IMAGE_DECLARE(_wifi_off_RGB565A8_100x100);
+
+LV_IMAGE_DECLARE(_blu_on_RGB565A8_100x100);
+
+LV_IMAGE_DECLARE(_blu_off_RGB565A8_100x100);
 
 LV_FONT_DECLARE(lv_font_montserratMedium_18)
 LV_FONT_DECLARE(lv_font_montserratMedium_16)

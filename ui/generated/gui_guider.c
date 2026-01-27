@@ -12,6 +12,9 @@
 #include "gui_guider.h"
 #include "widgets_init.h"
 
+lv_ui guider_ui;
+
+
 void ui_init_style(lv_style_t * style)
 {
     if (style->prop_cnt > 1)
@@ -89,8 +92,8 @@ void setup_ui(lv_ui *ui)
     setup_bottom_layer();
     init_scr_del_flag(ui);
     init_keyboard(ui);
-    setup_scr_screen_standby(ui);
-    lv_screen_load(ui->screen_standby);
+    setup_scr_main(ui);
+    lv_screen_load(ui->main);
 }
 
 void video_play(lv_ui *ui)
